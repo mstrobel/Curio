@@ -1,0 +1,27 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Curio", "Curio\Curio.csproj", "{1A0584F8-EECF-47E2-B4CA-F1CB9C0FAA84}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Tests", "Tests", "{EBFF4D95-3C60-44C4-99AB-CD079A2DA94E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Curio.Tests", "Curio.Tests\Curio.Tests.csproj", "{4BAC0B9F-95A3-45F0-89F5-C37E883F5DE2}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{1A0584F8-EECF-47E2-B4CA-F1CB9C0FAA84}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1A0584F8-EECF-47E2-B4CA-F1CB9C0FAA84}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1A0584F8-EECF-47E2-B4CA-F1CB9C0FAA84}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1A0584F8-EECF-47E2-B4CA-F1CB9C0FAA84}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4BAC0B9F-95A3-45F0-89F5-C37E883F5DE2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4BAC0B9F-95A3-45F0-89F5-C37E883F5DE2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4BAC0B9F-95A3-45F0-89F5-C37E883F5DE2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4BAC0B9F-95A3-45F0-89F5-C37E883F5DE2}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{4BAC0B9F-95A3-45F0-89F5-C37E883F5DE2} = {EBFF4D95-3C60-44C4-99AB-CD079A2DA94E}
+	EndGlobalSection
+EndGlobal

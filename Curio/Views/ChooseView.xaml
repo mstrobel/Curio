@@ -1,0 +1,31 @@
+<DockPanel xmlns="https://cursorial.dev/ui"
+           xmlns:x="https://cursorial.dev/xaml"
+           xmlns:d="https://cursorial.dev/xaml/design"
+           xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+           xmlns:vm="clr-namespace:Curio.Commandlets;assembly=curio"
+           xmlns:themes="clr-namespace:Cursorial.UI.Themes;assembly=Cursorial.UI.Themes"
+           mc:Ignorable="d"
+           x:Class="Curio.Views.ChooseView"
+           x:DataType="vm:ChooseViewModel"
+           HorizontalAlignment="Left">
+  <d:DataContext>
+    <vm:ChooseViewModel Prompt="Choose an item.">
+      <vm:ChooseViewModel.Items>
+        <x:Array Type="x:String">
+          <x:String>One</x:String>
+          <x:String>Two</x:String>
+          <x:String>Three</x:String>
+        </x:Array>
+      </vm:ChooseViewModel.Items>
+    </vm:ChooseViewModel>
+  </d:DataContext>
+  <DockPanel.InputBindings>
+    <KeyBinding Gesture="Enter" Command="{Binding AcceptCommand}" />
+  </DockPanel.InputBindings>
+  <TextBlock DockPanel.Dock="Top" Text="{Binding Prompt}"
+             Foreground="{DynamicResource {x:Static ThemeKeys.TextDimBrush}}"
+             HorizontalAlignment="Left" />
+  <ListBox x:Name="List" Classes="chooser"
+           SelectedItem="{Binding (vm:ChooseViewModel.Selected), Mode=TwoWay}" ItemsSource="{Binding Items}"
+           ItemActivated="OnItemActivated" />
+</DockPanel>

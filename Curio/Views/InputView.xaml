@@ -1,0 +1,23 @@
+<DockPanel xmlns="https://cursorial.dev/ui"
+           xmlns:x="https://cursorial.dev/xaml"
+           xmlns:d="https://cursorial.dev/xaml/design"
+           xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+           xmlns:vm="clr-namespace:Curio.Commandlets;assembly=curio"
+           mc:Ignorable="d"
+           x:Class="Curio.Views.InputView"
+           x:DataType="vm:InputViewModel"
+           HorizontalAlignment="Left">
+  <d:DataContext>
+    <vm:InputViewModel Prompt="Describe your changes:" Placeholder="Write here" Required="True" />
+  </d:DataContext>
+  <StackPanel.InputBindings>
+    <KeyBinding Gesture="Enter" Command="{Binding AcceptCommand}" />
+  </StackPanel.InputBindings>
+  <TextBlock DockPanel.Dock="Left" Margin="0,0,1,0" Foreground="{DynamicResource {x:Static ThemeKeys.TextDimBrush}}"
+             Text="{Binding Prompt}" HorizontalAlignment="Left" VerticalAlignment="Top" />
+  <TextBlock DockPanel.Dock="Right" Foreground="{DynamicResource {x:Static ThemeKeys.DangerBrush}}" Text="*"
+             Visibility="{Binding IsRequiredIndicatorVisible, Converter={x:Static BooleanToVisibilityConverter.Instance}}"
+             HorizontalAlignment="Left" VerticalAlignment="Top" Margin="1,0,0,0" />
+  <TextBox x:Name="Editor" Text="{Binding Text, Mode=TwoWay}" Placeholder="{Binding Placeholder}" Width="40"
+           VerticalAlignment="Top" HorizontalAlignment="Left" />
+</DockPanel>

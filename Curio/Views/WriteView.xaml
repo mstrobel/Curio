@@ -1,0 +1,29 @@
+<DockPanel xmlns="https://cursorial.dev/ui"
+           xmlns:x="https://cursorial.dev/xaml"
+           xmlns:d="https://cursorial.dev/xaml/design"
+           xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+           xmlns:vm="clr-namespace:Curio.Commandlets;assembly=curio"
+           mc:Ignorable="d"
+           x:Class="Curio.Views.WriteView"
+           x:DataType="vm:WriteViewModel"
+           HorizontalAlignment="Left" 
+           VerticalAlignment="Top">
+  <d:DataContext>
+    <vm:WriteViewModel Lines="8" Columns="41" Placeholder="Write here..." Prompt="Describe your changes:" />
+  </d:DataContext>
+  <!-- Ctrl+Enter never arrives here: the editor's AcceptsReturn arm swallows it as a newline
+       (TextBox.OnKeyDown matches Key.Enter regardless of Ctrl), and legacy terminals send plain CR
+       for it anyway — Ctrl+D is the accept chord that reliably bubbles out of the editor. -->
+  <DockPanel.InputBindings>
+    <KeyBinding Gesture="Ctrl+D" Command="{Binding AcceptCommand}" />
+  </DockPanel.InputBindings>
+  <TextBlock DockPanel.Dock="Top" Text="{Binding Prompt}" HorizontalAlignment="Left"
+             Foreground="{DynamicResource {x:Static ThemeKeys.TextDimBrush}}"/>
+  <TextBlock DockPanel.Dock="Bottom" Markup="[fg Theme.TextDimBrush]ctrl+d[/] [fg Theme.MutedBrush]to accept[/]"
+             TextWeight="Faint" HorizontalAlignment="Left" Margin="1,0,0,0" />
+  <GlyphPresenter DockPanel.Dock="Left" Orientation="Vertical" Glyph="▐" Fill="True"
+                  Foreground="{DynamicResource {x:Static ThemeKeys.AccentBrush}}" />
+  <TextBox x:Name="Editor" Text="{Binding Text, Mode=TwoWay}" Placeholder="{Binding Placeholder}" Width="{Binding Columns}"
+           MinLines="{Binding Lines}" MaxLines="{Binding Lines}" AcceptsReturn="True"
+           VerticalAlignment="Top" HorizontalAlignment="Left" />
+</DockPanel>

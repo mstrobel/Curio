@@ -1,0 +1,21 @@
+<DockPanel xmlns="https://cursorial.dev/ui"
+            xmlns:x="https://cursorial.dev/xaml"
+            xmlns:d="https://cursorial.dev/xaml/design"
+            xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+            xmlns:vm="clr-namespace:Curio.Commandlets;assembly=curio"
+            mc:Ignorable="d"
+            x:Class="Curio.Views.ConfirmView"
+            x:DataType="vm:ConfirmViewModel"
+            HorizontalAlignment="Left">
+  <d:DataContext>
+    <vm:ConfirmViewModel Message="Are you sure you want to drink the purple vial?"
+                         Prompt="{x:Static vm:ConfirmViewModel.DefaultNoPrompt}" />
+  </d:DataContext>
+  <StackPanel.InputBindings>
+    <KeyBinding Gesture="Y" Command="{Binding YesCommand}" />
+    <KeyBinding Gesture="Enter" Command="{Binding DefaultCommand}" />
+    <KeyBinding Gesture="N" Command="{Binding NoCommand}" />
+  </StackPanel.InputBindings>
+  <TextBlock DockPanel.Dock="Left" Markup="{Binding Prompt}" VerticalAlignment="Top" />
+  <TextBlock Text="{Binding Message}" Margin="1,0,0,0" HorizontalAlignment="Left" />
+</DockPanel>
